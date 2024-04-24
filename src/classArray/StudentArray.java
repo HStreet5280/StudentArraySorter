@@ -18,8 +18,13 @@ public class StudentArray {
 
             switch (choice) {
                 case "print":
-                    // Print the list (not implemented)
-                    System.out.println("You chose to print the list. Implement your printing code here.");
+                    // Print the unsorted list
+                    System.out.println("Unsorted list:");
+                    Student[] studentArray = getStudentArray();
+                    for (Student student : studentArray) {
+                        System.out.println(student);
+                    }
+                    System.out.println();
                     break;
                 case "sort":
                     boolean validSortChoice = false;
@@ -32,7 +37,7 @@ public class StudentArray {
                         // Sorting functionality
                         if (sortBy.equals("name")) {
                             // Call insertion sort by name
-                            Student[] studentArray = getStudentArray();
+                            studentArray = getStudentArray(); // Retrieve unsorted list
                             NameComparator.insertionSort(studentArray);
 
                             // Print sorted list
@@ -42,8 +47,15 @@ public class StudentArray {
                             }
                             validSortChoice = true;
                         } else if (sortBy.equals("roll")) {
-                            // Call insertion sort by roll number
-                            System.out.println("You chose to sort the list by roll number. Implement your sorting code here.");
+                            // Call bubble sort by roll number
+                            studentArray = getStudentArray(); // Retrieve unsorted list
+                            RollNoComparitor.bubbleSort(studentArray);
+
+                            // Print sorted list
+                            System.out.println("Sorted list by roll number:");
+                            for (Student student : studentArray) {
+                                System.out.println(student);
+                            }
                             validSortChoice = true;
                         } else {
                             System.out.println("Invalid choice. Please enter either 'name' or 'roll'.");
