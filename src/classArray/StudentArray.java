@@ -3,7 +3,7 @@ package classArray;
 import java.util.Scanner;
 
 public class StudentArray {
-    public static void main(String[] args) {
+    public void start() {
         // Initialize scanner
         Scanner scanner = new Scanner(System.in);
 
